@@ -1,413 +1,635 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>العرض الفني والتنفيذي | منصة كوتش إنتصار الصاوي</title>
-  <meta name="description" content="عرض فني وتنفيذي شامل لتطوير منصة كوتش إنتصار الصاوي: الفرونت إند التفاعلي، الكتب والكورسات، الاشتراكات، بوابة الدفع، بث الفيديو المحمي، السيرفر والدومين." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العرض الفني والمالي | منصة كوتش إنتصار الصاوي — LogicCraft</title>
+
+  <!-- Fonts: Cairo & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
-    :root {
-      --bg: #fbe9d2;
-      --bg-alt: #f5dfbe;
-      --dot: rgba(123, 104, 8, 0.16);
-      --surface: #ffffff;
-      --ink: #1d1a14;
-      --muted: #52483b;
-      --olive: #7b6808;
-      --coral: #ff4848;
-      --sun: #f5c84c;
-      --sage: #1f7a53;
-      --border: rgba(123, 104, 8, 0.24);
-      --shadow: 0 18px 44px rgba(29, 26, 20, 0.1);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: 'Cairo', system-ui, sans-serif;
-      color: var(--ink);
-      background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
-      background-size: 24px 24px;
-      line-height: 1.7;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-    /* Top Bar */
-    .topbar {
-      position: sticky; top: 14px; z-index: 50;
-      display: flex; justify-content: center; padding: 0 16px;
-    }
-    .topbar-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      background: #1d1a14; color: #fbe9d2;
-      border-radius: 18px; padding: 10px 18px;
-      box-shadow: 0 14px 36px rgba(29,26,20,0.22);
-      width: min(100%, 1080px);
-    }
-    .brand { font-weight: 800; font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
-    .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sage); display: inline-block; }
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 800;
-      border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
-      transition: transform 0.2s, background-color 0.2s;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-coral { background: var(--coral); color: #fff; }
-    .btn-outline { background: transparent; color: #fbe9d2; border-color: rgba(251,233,210,0.35); }
-    .btn-olive { background: var(--olive); color: #fff; }
-    .btn-white { background: #fff; color: var(--ink); border-color: var(--olive); }
-
-    /* Hero */
-    .hero { padding: 64px 0 42px; text-align: center; }
-    .eyebrow {
-      display: inline-block; font-size: 12.5px; font-weight: 800;
-      color: var(--olive); background: rgba(123,104,8,0.12);
-      padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
-    }
-    h1 {
-      font-family: 'Amiri', Georgia, serif;
-      font-size: clamp(2.4rem, 5.6vw, 4.2rem);
-      line-height: 1.12; margin: 0 0 14px;
-    }
-    .hero p { max-width: 720px; margin: 0 auto 24px; color: var(--muted); font-size: 16.5px; }
-    .meta-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
-    .meta-pill {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Sections */
-    .section { padding: 34px 0; }
-    .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 28px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-    }
-    .section-title {
-      font-family: 'Amiri', Georgia, serif;
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      margin: 0 0 8px;
-      line-height: 1.2;
-    }
-    .section-sub { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
-
-    /* Feature Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .feat {
-      background: #fffaf2; border: 1.5px solid var(--border);
-      border-radius: 20px; padding: 20px;
-    }
-    .feat-icon { font-size: 26px; margin-bottom: 8px; display: block; }
-    .feat h3 { margin: 0 0 6px; font-size: 16.5px; }
-    .feat p { margin: 0; font-size: 13.8px; color: var(--muted); }
-    .tag {
-      display: inline-block; margin-top: 10px; font-size: 11.5px; font-weight: 800;
-      padding: 3px 10px; border-radius: 999px;
-      background: rgba(31,122,83,0.12); color: var(--sage);
+    .font-latin {
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Timeline */
-    .timeline { display: grid; gap: 12px; }
-    .step {
-      display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center;
-      background: #fffaf2; border: 1.5px solid var(--border); border-radius: 20px; padding: 16px 20px;
-    }
-    .step-num {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: var(--olive); color: #fff; font-weight: 900; font-size: 17px;
-      display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace;
-    }
-    .step h4 { margin: 0 0 2px; font-size: 16px; }
-    .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
-    .step-dur {
-      font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 700;
-      background: var(--bg); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px;
-      white-space: nowrap;
+    /* BiDi Isolation for Phone Numbers, URLs, and LTR Terms */
+    .bidi-isolate, bdi, [dir="ltr"] {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-block !important;
+      text-align: left !important;
     }
 
-    /* Table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 13px 14px; text-align: right; border-bottom: 1px solid var(--border); }
-    th { background: var(--bg-alt); font-weight: 800; }
-    td strong { color: var(--olive); }
-    .mono { font-family: 'IBM Plex Mono', monospace; direction: ltr; display: inline-block; }
-
-    /* Options compare */
-    .opt-card {
-      border: 2.5px solid var(--border); border-radius: 24px; padding: 24px; background: #fff;
-      display: flex; flex-direction: column; gap: 10px;
+    /* Anti-Copy Protection */
+    *, html, body {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
     }
-    .opt-card.recommended { border-color: var(--sage); background: #f6fbf8; }
-    .opt-badge {
-      align-self: flex-start; font-size: 11.5px; font-weight: 800;
-      background: var(--sage); color: #fff; padding: 3px 12px; border-radius: 999px;
-    }
-    .opt-card h3 { margin: 0; font-size: 19px; }
-    .opt-card ul { margin: 6px 0 0; padding: 0 18px 0 0; font-size: 13.8px; color: var(--muted); display: grid; gap: 6px; }
 
-    /* CTA Footer */
-    .cta-box {
-      background: #1d1a14; color: #fbe9d2;
-      border: 3px dashed var(--olive); border-radius: 30px; padding: 36px;
-      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    /* Clean Word / A4 Paper Container */
+    .word-sheet {
+      background: #ffffff;
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 10px 30px -15px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
     }
-    .cta-box h2 { font-family: 'Amiri', Georgia, serif; font-size: 2rem; margin: 0 0 6px; }
-    .cta-box p { margin: 0; opacity: 0.88; font-size: 14.5px; }
 
-    footer { text-align: center; padding: 28px 0 46px; font-size: 13px; color: var(--muted); font-weight: 700; }
-
-    @media (max-width: 860px) {
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .step { grid-template-columns: 44px 1fr; }
-      .step-dur { grid-column: 1 / -1; justify-self: start; }
-      .card { padding: 22px; }
-    }
     @media print {
-      .topbar, .no-print { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; break-inside: avoid; }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .word-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      a {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
     }
   </style>
 </head>
-<body>
-  <header class="topbar no-print">
-    <div class="topbar-inner">
-      <div class="brand">
-        <span class="dot"></span>
-        <span>العرض الفني · منصة كوتش إنتصار الصاوي</span>
-      </div>
-      <div class="top-actions">
-        <a href="https://salmashahatemam.github.io/Entisar_Alsawy/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">معاينة الفرونت إند المباشر</a>
-        <button type="button" class="btn btn-white" onclick="window.print()">🖨️ طباعة / PDF</button>
-        <a href="https://wa.me/201200499185?text=%D8%AA%D9%85%20%D8%A7%D9%84%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%81%D9%86%D9%8A%20%D9%88%D9%86%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0" target="_blank" rel="noopener noreferrer" class="btn btn-coral">اعتماد البدء</a>
-      </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <!-- Hero -->
-    <section class="hero">
-      <span class="eyebrow">تمت الموافقة المبدئية · خطة التنفيذ الكاملة</span>
-      <h1>تطوير منصة<br />كوتش إنتصار الصاوي المتكاملة</h1>
-      <p>
-        خطة شاملة لتحويل <strong>الفرونت إند التفاعلي المعتمد</strong> إلى منصة حقيقية متكاملة لبيع
-        <strong>كتب التنمية الذاتية والكورسات المسجلة</strong>، مع نظام <strong>اشتراكات وبوابة دفع إلكتروني</strong>،
-        ورفع وبث الفيديوهات بتقنية <strong>Streaming محمية</strong>، واستضافة احترافية وربط الدومين الرسمي.
-      </p>
-      <div class="meta-pills">
-        <span class="meta-pill">الجهة: كوتش إنتصار الصاوي</span>
-        <span class="meta-pill">التصميم: معتمد ومرتبط بالنسخة المباشرة</span>
-        <span class="meta-pill">التاريخ: ديسمبر 2026</span>
-      </div>
-    </section>
+<body class="py-6 sm:py-12 px-3 sm:px-6 select-none overflow-x-hidden" oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
 
-    <!-- Scope of Work -->
-    <section class="section">
-      <div class="card">
-        <h2 class="section-title">نطاق العمل والمميزات المشمولة</h2>
-        <p class="section-sub">كل ما سيتم بناؤه وتفعيله لتعمل المنصة بشكل احترافي، آمن، وسهل الإدارة من أول يوم.</p>
+  <!-- Global Fixed Brand Watermark -->
+  <div class="fixed inset-0 flex items-center justify-center pointer-events-none select-none z-30 overflow-hidden">
+    <img src="assets/watermark.png" alt="LogicCraft Watermark" class="w-[300px] sm:w-[460px] object-contain opacity-[0.045] contrast-125 mix-blend-multiply">
+  </div>
 
-        <div class="grid-3">
-          <div class="feat">
-            <span class="feat-icon">🎨</span>
-            <h3>1. دمج الفرونت إند الجديد</h3>
-            <p>ربط التصميم التفاعلي المعتمد بالكامل (RTL، الثيمات الـ 4 ومنها رأس السنة، الكتاب والكوب واللمبة بالأصوات، لوحة البيكسل، لعبة البازل) بقاعدة بيانات حية.</p>
-            <span class="tag">معتمد وجاهز</span>
+  <!-- Floating WhatsApp Action Bar -->
+  <div class="fixed top-4 left-4 z-50 flex items-center gap-2 no-print">
+    <a href="https://wa.me/201094942450?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85.%20%D8%B3%D9%84%D9%85%D9%89%20%D8%A5%D9%85%D8%A7%D9%85%D8%8C%20%D8%A7%D8%B7%D9%84%D8%B9%D8%AA%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%81%D9%86%D9%8A%20%D9%88%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%20%D8%A8%D9%85%D9%86%D8%B5%D8%A9%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%A5%D9%86%D8%AA%D8%B5%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%88%D9%8A%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%86%D8%A7%D9%82%D8%B4%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="inline-flex items-center gap-2 bg-[#ea580c] hover:bg-[#c2410c] text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span>دردش مع م. سلمى على واتساب</span>
+    </a>
+  </div>
+
+  <!-- Document Paper Container -->
+  <main class="word-sheet relative overflow-hidden max-w-4xl mx-auto p-5 sm:p-8 md:p-12 rounded-2xl space-y-10">
+
+    <!-- 1. Document Header / Letterhead -->
+    <header class="relative z-10 border-b-2 border-slate-900 pb-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="p-1 bg-[#161922] rounded-2xl shadow-md border border-slate-700 shrink-0">
+            <img src="assets/logo.jpg" alt="LogicCraft Logo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-contain">
           </div>
-
-          <div class="feat">
-            <span class="feat-icon">📚</span>
-            <h3>2. مكتبة كتب التنمية الذاتية</h3>
-            <p>رفع وإدارة الكتب (ورقية أو رقمية PDF) مع صفحات تفاصيل، معاينة، طلب نسخة ورقية أو تحميل رقمي محمي بعد الشراء مباشرة.</p>
-            <span class="tag">إدارة سهلة</span>
-          </div>
-
-          <div class="feat">
-            <span class="feat-icon">🎓</span>
-            <h3>3. الكورسات والاشتراكات</h3>
-            <p>رفع كورسات التنمية الذاتية مقسمة لوحدات ودروس مع مرفقات PDF، حساب طالب خاص («مكتبتي»)، تتبع التقدم، وباقات اشتراك أو شراء مدى الحياة.</p>
-            <span class="tag">وصول تلقائي</span>
-          </div>
-
-          <div class="feat">
-            <span class="feat-icon">💳</span>
-            <h3>4. بوابة الدفع الإلكتروني</h3>
-            <p>سلة مشتريات وربط بوابة دفع موثوقة (<strong>Paymob / Stripe / Fawry / Visa &amp; Mastercard</strong>) مع تأكيد فوري وتفعيل تلقائي للكتاب أو الكورس فور الدفع.</p>
-            <span class="tag">دفع آمن SSL</span>
-          </div>
-
-          <div class="feat">
-            <span class="feat-icon">🎬</span>
-            <h3>5. رفع وبث الفيديو (Stream)</h3>
-            <p>رفع الفيديوهات بسهولة وبثها بجودة متكيفة (<strong>HLS Adaptive Streaming</strong>) عبر <strong>Bunny Stream</strong> أو <strong>Cloudflare Stream</strong> مع حماية ضد التحميل غير المصرح به.</p>
-            <span class="tag">حماية ضد النسخ</span>
-          </div>
-
-          <div class="feat">
-            <span class="feat-icon">🌐</span>
-            <h3>6. السيرفر والدومين والحماية</h3>
-            <p>إعداد السيرفر السحابي، ربط الدومين الرسمي (<code>coach-entesar.com</code> أو دومين جديد)، شهادة SSL، Cloudflare CDN، ونسخ احتياطي دوري تلقائي.</p>
-            <span class="tag">استقرار عالٍ</span>
+          <div>
+            <div class="text-[11px] sm:text-xs font-extrabold tracking-wide text-orange-600 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-orange-600 inline-block"></span>
+              <span>العرض الفني والمالي الرسمي — <span class="font-latin bidi-isolate">LogicCraft Software Studio</span></span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 mt-1 leading-snug">
+              منصة كوتش إنتصار الصاوي المتكاملة
+            </h1>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5">
+              موقع تعريفي تفاعلي · بيع واستضافة الكورسات والكتب · بوابة دفع إلكتروني · لوحة إدارة متكاملة
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Technical Architecture Options -->
-    <section class="section">
-      <div class="card">
-        <h2 class="section-title">خيارا التنفيذ المقترحان</h2>
-        <p class="section-sub">نوصي بالخيار الأول لأنه أسرع، أسهل في الإدارة اليومية، ويوفر مرونة كاملة مع تكلفة تشغيل أقل.</p>
-
-        <div class="grid-2">
-          <div class="opt-card recommended">
-            <span class="opt-badge">✓ الخيار الموصى به</span>
-            <h3>منصة مخصصة متكاملة (Custom Full-Stack)</h3>
-            <ul>
-              <li>ربط الفرونت إند التفاعلي المعتمد مباشرة بسرعة وأداء عالٍ.</li>
-              <li>لوحة تحكم عربية بسيطة مخصصة لإضافة الكتب والكورسات والفيديوهات والطلبات.</li>
-              <li>بث فيديو محمي عبر <strong>Bunny Stream</strong> مع علامة مائية (Watermark) باسم/بريد الطالب.</li>
-              <li>بوابة دفع إلكتروني (<strong>Paymob / Stripe</strong>) + تفعيل تلقائي للاشتراكات.</li>
-              <li>استضافة سحابية مستقرة وسهلة التوسّع مع زيادة عدد الطلاب.</li>
-            </ul>
+        <div class="text-right sm:text-left text-xs text-slate-600 space-y-1 shrink-0 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div><span class="font-bold text-slate-800">النسخة المعروضة:</span>
+            <a href="https://salmashahatemam.github.io/Entisar_Alsawy/" target="_blank" rel="noopener noreferrer" class="text-orange-600 hover:underline font-bold">معاينة حية ↗</a>
           </div>
-
-          <div class="opt-card">
-            <h3>تطوير على المنصة الحالية (WordPress + LMS)</h3>
-            <ul>
-              <li>الاعتماد على WordPress + Tutor LMS + WooCommerce الحالية.</li>
-              <li>تركيب طبقة الفرونت إند التفاعلي فوق الصفحات الرئيسية.</li>
-              <li>ربط Bunny Stream داخل دروس Tutor LMS لحماية الفيديوهات.</li>
-              <li>مناسبة لو تفضّل الإدارة داخل بيئة WordPress المعتادة، لكنها أثقل نسبياً في التخصيص والأداء.</li>
-            </ul>
-          </div>
+          <div><span class="font-bold text-slate-800">تاريخ العرض:</span> ديسمبر 2026</div>
+          <div><span class="font-bold text-slate-800">صالح لمدة:</span> 14 يوماً</div>
         </div>
       </div>
-    </section>
 
-    <!-- Timeline -->
-    <section class="section">
-      <div class="card">
-        <h2 class="section-title">الجدول الزمني للتنفيذ</h2>
-        <p class="section-sub">مقسم إلى 4 مراحل واضحة مع مراجعة سريعة في نهاية كل مرحلة قبل الانتقال للتي تليها.</p>
-
-        <div class="timeline">
-          <div class="step">
-            <span class="step-num">01</span>
-            <div>
-              <h4>تجهيز السيرفر والدومين ودمج الفرونت إند</h4>
-              <p>إعداد الاستضافة السحابية، SSL، قاعدة البيانات، ربط الدومين، ورفع الواجهة التفاعلية المعتمدة.</p>
-            </div>
-            <span class="step-dur">الأسبوع 1</span>
-          </div>
-          <div class="step">
-            <span class="step-num">02</span>
-            <div>
-              <h4>الكتب، الكورسات، حسابات الطلاب، ولوحة التحكم</h4>
-              <p>بناء صفحات الكتب والكورسات، سلة المشتريات، حساب الطالب («مكتبتي»)، ولوحة إدارة المحتوى والمبيعات.</p>
-            </div>
-            <span class="step-dur">الأسبوع 2</span>
-          </div>
-          <div class="step">
-            <span class="step-num">03</span>
-            <div>
-              <h4>ربط بوابة الدفع وبث الفيديو المحمي (Stream)</h4>
-              <p>تفعيل الدفع الإلكتروني والويب هوكس (Webhooks)، وربط رفع وبث الفيديو عبر Bunny/Cloudflare Stream.</p>
-            </div>
-            <span class="step-dur">الأسبوع 3</span>
-          </div>
-          <div class="step">
-            <span class="step-num">04</span>
-            <div>
-              <h4>الاختبار الشامل، الإطلاق، والتسليم</h4>
-              <p>اختبار عمليات الشراء والاشتراكات والفيديوهات على الموبايل والديسكتوب، الإطلاق الرسمي، ودليل/فيديو استخدام مبسط.</p>
-            </div>
-            <span class="step-dur">الأسبوع 4</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Operational Costs Breakdown -->
-    <section class="section">
-      <div class="card">
-        <h2 class="section-title">تقدير التكاليف التشغيلية (الخارجية)</h2>
-        <p class="section-sub">تُدفع هذه البنود مباشرة لمزودي الخدمة العالميين لضمان ملكية العميلة الكاملة لكل حسابات الدومين والسيرفر والفيديو.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>البند</th>
-                <th>المزود المقترح</th>
-                <th>طريقة المحاسبة</th>
-                <th>التكلفة التقريبية</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>الدومين الرسمي</strong></td>
-                <td>Namecheap / Cloudflare (أو تجديد الدومين الحالي)</td>
-                <td>سنوياً</td>
-                <td><span class="mono">~$12 – $15 / yr</span></td>
-              </tr>
-              <tr>
-                <td><strong>السيرفر والاستضافة</strong></td>
-                <td>Hostinger VPS / DigitalOcean / Render</td>
-                <td>شهرياً</td>
-                <td><span class="mono">~$6 – $20 / mo</span></td>
-              </tr>
-              <tr>
-                <td><strong>بث الفيديو المحمي (Stream)</strong></td>
-                <td>Bunny Stream (أوفر خيار عملي) أو Cloudflare Stream</td>
-                <td>حسب الاستخدام</td>
-                <td><span class="mono">~$1 – $10 / mo</span></td>
-              </tr>
-              <tr>
-                <td><strong>بوابة الدفع الإلكتروني</strong></td>
-                <td>Paymob (مصر) أو Stripe (دولي)</td>
-                <td>عمولة لكل عملية</td>
-                <td>نسبة من المبيعات فقط (حسب البوابة)</td>
-              </tr>
-              <tr>
-                <td><strong>الحماية والـ SSL</strong></td>
-                <td>Cloudflare Free SSL &amp; CDN</td>
-                <td>مجاناً</td>
-                <td><span class="mono">$0</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Deliverables & Approval -->
-    <section class="section">
-      <div class="cta-box">
+      <!-- Engineer Info Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 text-xs sm:text-sm text-slate-700">
         <div>
-          <h2>جاهزون للانطلاق 🚀</h2>
-          <p>يشمل التسليم: الكود المصدري كاملاً، ربط الدومين والسيرفر، تفعيل الدفع والبث، وفترة دعم فني بعد الإطلاق.</p>
+          <span class="font-black text-slate-900">م. سلمى إمام</span>
+          <span class="text-slate-400 mx-1.5">|</span>
+          <span>مهندسة ومطورة حلول الويب والمنصات الرقمية — <span class="font-latin bidi-isolate font-semibold text-slate-800">LogicCraft</span></span>
         </div>
-        <div class="top-actions no-print">
-          <a href="https://salmashahatemam.github.io/Entisar_Alsawy/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">مشاهدة التصميم المباشر</a>
-          <a href="https://wa.me/201200499185?text=%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%81%D9%86%D9%8A%20%D9%88%D9%86%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89" target="_blank" rel="noopener noreferrer" class="btn btn-coral">تأكيد البدء عبر واتساب</a>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://wa.me/201094942450" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-orange-600 transition">
+            <i data-lucide="phone" class="w-3.5 h-3.5 text-orange-600"></i>
+            <bdi dir="ltr" class="bidi-isolate font-latin font-bold">+20 109 494 2450</bdi>
+          </a>
+          <a href="https://salmashahatemam.github.io/Entisar_Alsawy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-orange-600 transition">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-orange-600"></i>
+            <span class="font-latin bidi-isolate text-xs">salmashahatemam.github.io/Entisar_Alsawy</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Section 1: What We Understood -->
+    <section class="relative z-10 space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-orange-600 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">أولاً: إحنا فهمنا إيه من المشروع والنسخة التجريبية؟</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+        بناءً على <a href="https://salmashahatemam.github.io/Entisar_Alsawy/" target="_blank" rel="noopener noreferrer" class="text-orange-600 font-bold underline decoration-orange-300 underline-offset-4">النسخة التجريبية المعتمدة لموقع كوتش إنتصار الصاوي</a>، المشروع هدفه بناء <strong>منصة رقمية متكاملة تعكس هوية الكوتش الهادئة والدافئة</strong> وتتحول في نفس الوقت إلى قناة بيع وإدارة فعلية للخدمات والكورسات والإصدارات دون الاعتماد الكامل على الرسائل اليدوية. تفاصيل الفكرة اللي استوعبناها من النموذج الحالي:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-1.5">
+          <div class="font-black text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+            <span>تجربة تفاعلية مميزة وبصمة بصرية</span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            الواجهة الرئيسية الدافئة، تفاعلات الكتاب والكوب والإلهام، تمرين اختيار الاستجابة الصحية، لوحة <span class="font-latin bidi-isolate">Mosaic</span>، لعبة ترتيب الأفكار (<span class="font-latin bidi-isolate">Puzzle</span>)، تمرين التنفس الهادئ <span class="bidi-isolate font-latin font-semibold">4-4-4</span>، مساحة الملصقات القابلة للسحب، وتبديل المظهر (دافئ / رأس السنة / وضع البهجة).
+          </p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-1.5">
+          <div class="font-black text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="award" class="w-4 h-4"></i></span>
+            <span>التعريف بالكوتش وجلسات الكوتشينج الفردية</span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            إبراز الاعتمادات الدولية (<span class="font-latin bidi-isolate font-semibold">ICF CCE · 20h</span> و <span class="font-latin bidi-isolate font-semibold">CPD · 48h</span>)، منهجية الجلسات الثلاثية (الفهم والتفكيك · البصيرة · خطة العمل)، وحجز الجلسات الفردية أونلاين <span class="font-latin bidi-isolate font-semibold">1:1</span> بسرية تامة.
+          </p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-1.5">
+          <div class="font-black text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><i data-lucide="graduation-cap" class="w-4 h-4"></i></span>
+            <span>منصة الكورسات المسجلة وحسابات الطلاب</span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            عرض وبيع <strong>«كورس فهم الذات وإدارة العلاقات»</strong> (3 ساعات و35 دقيقة · <span class="font-latin bidi-isolate">Self-paced</span> · ملفات <span class="font-latin bidi-isolate">PDF</span> وتدريبات عملية · وصول دائم)، مع نافذة تسجيل دخول وإنشاء حساب طالب وسلة شراء، بحيث تتحول لاحقاً لـ <strong>مشاهدة فعلية داخل حساب كل طالب</strong>.
+          </p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/70 space-y-1.5">
+          <div class="font-black text-slate-900 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center shrink-0"><i data-lucide="book-open" class="w-4 h-4"></i></span>
+            <span>الإصدارات والمؤلفات وآراء العملاء</span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            عرض وطلب كتاب <strong>«برشامة طبطبة: من حقي أكون بخير»</strong> وكتاب <strong>«حياتي: رحلة لاكتشاف الذات والمعنى»</strong>، مع عرض <span class="bidi-isolate font-latin font-bold">+29</span> تجربة موثقة، الأسئلة الشائعة، ونموذج التواصل المباشر.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-blue-50/80 border-r-4 border-blue-600 p-4 rounded-xl text-xs sm:text-sm text-blue-950 leading-relaxed">
+        <div class="font-black flex items-center gap-1.5 mb-1">
+          <i data-lucide="info" class="w-4 h-4 text-blue-700"></i>
+          الفرق بين النسخة التجريبية الحالية والمنصة النهائية
+        </div>
+        <p>
+          الرابط المعروض حالياً هو <strong>واجهة أمامية تفاعلية تجريبية (<span class="font-latin bidi-isolate">Prototype</span>)</strong> لعرض الفكرة والتصميم فقط، ولا يحتوي بعد على قاعدة بيانات حقيقية أو بوابة دفع أو رفع فعلي للكورسات والكتب. هذا العرض يشرح خطتنا لتحويل التصميم نفسه إلى <strong>منصة حقيقية كاملة جاهزة للتشغيل والبيع</strong> (<span class="font-latin bidi-isolate">Front-end + Back-end + Payment Gateway + Server Hosting</span>).
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Section 2: Full Engineering Scope -->
+    <section class="relative z-10 space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-orange-600 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">ثانياً: ماذا سننفذ تحديداً؟ (من التصميم إلى منصة عاملة بالكامل)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Front-end -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2 shadow-sm">
+          <div class="flex items-center gap-2 text-slate-900 font-black text-sm sm:text-base">
+            <span class="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center shrink-0"><i data-lucide="layout" class="w-4 h-4"></i></span>
+            <span>1. الـ <span class="font-latin bidi-isolate">Front-end</span> وتجربة الطالب</span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 pr-4 list-disc">
+            <li>تثبيت وتطوير كامل التصميم التفاعلي المعتمد متجاوباً مع الجوال والتابلت وسطح المكتب.</li>
+            <li>تحسين سرعة التحميل، دعم محركات البحث (<span class="font-latin bidi-isolate">SEO</span>)، ومعاينة الروابط عند المشاركة.</li>
+            <li><strong>بوابة الطالب:</strong> صفحة «كورساتي»، صفحة «كتبي ومرفقاتي»، سجل الطلبات والفواتير، وسلة الشراء.</li>
+            <li>مشغل فيديو سلس ومنظّم للدروس مع متابعة نسبة إتمام الكورس لكل طالب.</li>
+          </ul>
+        </div>
+
+        <!-- Back-end & Admin -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2 shadow-sm">
+          <div class="flex items-center gap-2 text-slate-900 font-black text-sm sm:text-base">
+            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0"><i data-lucide="server" class="w-4 h-4"></i></span>
+            <span>2. الـ <span class="font-latin bidi-isolate">Back-end (Laravel PHP)</span> ولوحة الإدارة</span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 pr-4 list-disc">
+            <li>تطوير <span class="font-latin bidi-isolate font-bold">Back-end</span> مخصص ومستقل بالكامل بـ <span class="font-latin bidi-isolate font-bold">Laravel PHP + MySQL</span>.</li>
+            <li>نظام حسابات وصلاحيات آمن (أدمن / طلاب) مع التحقق واستعادة كلمة المرور.</li>
+            <li>إضافة وتعديل الكورسات، الوحدات، الدروس، ملفات الـ <span class="font-latin bidi-isolate">PDF</span>، الكتب (رقمية/ورقية)، والأسعار والخصومات في أي وقت.</li>
+            <li>إدارة طلبات الشراء، بيانات الطلاب، آراء العملاء، الأسئلة الشائعة، ورسائل نموذج التواصل.</li>
+          </ul>
+        </div>
+
+        <!-- Payment Gateway -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2 shadow-sm">
+          <div class="flex items-center gap-2 text-slate-900 font-black text-sm sm:text-base">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="credit-card" class="w-4 h-4"></i></span>
+            <span>3. ربط بوابة الدفع الإلكتروني (<span class="font-latin bidi-isolate">Payments</span>)</span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 pr-4 list-disc">
+            <li>ربط بوابة دفع موثوقة مثل <span class="font-latin bidi-isolate font-bold">Paymob</span> (مصر: فيزا، محافظ إلكترونية، فوري) أو <span class="font-latin bidi-isolate font-bold">Stripe / Paddle</span> (دولي بالدولار).</li>
+            <li>تفعيل الكورس أو فتح تحميل الكتاب <strong>تلقائياً فور تأكيد الدفع (<span class="font-latin bidi-isolate">Webhook</span>)</strong> بدون تدخل يدوي.</li>
+            <li>نظام أكواد خصم (<span class="font-latin bidi-isolate">Coupons</span>) وعروض موسمية مع سجل كامل لكل عملية دفع.</li>
+            <li>إشعار فوري للإدارة والطالب عبر البريد أو رسالة تأكيد بعد إتمام الطلب.</li>
+          </ul>
+        </div>
+
+        <!-- Courses & Books Server Hosting -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-white space-y-2 shadow-sm">
+          <div class="flex items-center gap-2 text-slate-900 font-black text-sm sm:text-base">
+            <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+            <span>4. رفع الكورسات والكتب على السيرفر وحمايتها</span>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 pr-4 list-disc">
+            <li>رفع فيديوهات الكورسات وملفات التدريبات والكتب على مساحة سحابية مخصصة وسريعة.</li>
+            <li>روابط مؤقتة ومشفّرة (<span class="font-latin bidi-isolate">Signed URLs</span>) تمنع مشاركة رابط تحميل الكتاب لمن لم يشترِه.</li>
+            <li>بث فيديو متدرج الجودة (<span class="font-latin bidi-isolate">HLS</span>) لتقليل التحميل العشوائي وضمان التشغيل السريع على كل سرعات الإنترنت.</li>
+            <li>إمكانية إضافة علامة مائية باسم أو بريد الطالب لمنع تسريب المحتوى (في الباقة المتوسعة).</li>
+          </ul>
         </div>
       </div>
     </section>
+
+    <!-- 4. Hidden Assumptions to Confirm -->
+    <section class="relative z-10 space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-orange-600 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">ثالثاً: تفاصيل وافتراضات نحتاج نحسمها معاً قبل البداية</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+        <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+          <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0 mt-1"></i>
+          <div><strong>نوع الكتب والإصدارات:</strong> هل بيع الكتب هيكون <strong>نسخ رقمية (<span class="font-latin bidi-isolate">PDF / eBook</span>)</strong> تُفتح فور الدفع، أم <strong>نسخ ورقية بشحن</strong> تتطلب إدخال عنوان وتتبع طلب، أم الاثنين معاً؟</div>
+        </div>
+        <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+          <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0 mt-1"></i>
+          <div><strong>حماية فيديوهات الكورسات:</strong> هل المطلوب تشغيل سلس ومحمي ضد المشاركة العامة (<span class="font-latin bidi-isolate">Bunny Stream / HLS</span>)، أم حماية متقدمة بعلامة مائية باسم الطالب؟</div>
+        </div>
+        <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+          <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0 mt-1"></i>
+          <div><strong>آلية حجز الجلسات الفردية:</strong> هل يكفي التحويل المباشر إلى واتساب مجاناً (<span class="font-latin bidi-isolate">wa.me</span>)، أم نحتاج تقويم مواعيد مدمج مع دفع مسبق أونلاين وتذكير آلي؟</div>
+        </div>
+        <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+          <i data-lucide="help-circle" class="w-4 h-4 text-amber-700 shrink-0 mt-1"></i>
+          <div><strong>السوق المستهدف وبوابة الدفع:</strong> عملاء داخل مصر بالجنيه المصري (<span class="font-latin bidi-isolate">Paymob</span>)، أم عملاء بالخارج أيضاً بالدولار (<span class="font-latin bidi-isolate">Stripe / PayPal</span>)؟</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Trade-offs Matrix -->
+    <section class="relative z-10 space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-orange-600 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">رابعاً: مصفوفة المقارنة والشفافية التقنية (<span class="font-latin bidi-isolate">Trade-offs</span>)</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600">
+        عشان قرارك يكون مبني على وضوح كامل، دي مقارنة صريحة لبدائل كل خدمة مع توضيح المميزات ونقاط القصور بكل شفافية:
+      </p>
+
+      <div class="overflow-x-auto border border-slate-200 rounded-xl">
+        <table class="w-full min-w-[680px] text-xs sm:text-sm text-right">
+          <thead class="bg-slate-900 text-white">
+            <tr>
+              <th class="p-3 font-bold">المكون</th>
+              <th class="p-3 font-bold">البديل / الخدمة</th>
+              <th class="p-3 font-bold">التكلفة الخارجية التقريبية</th>
+              <th class="p-3 font-bold">المزايا</th>
+              <th class="p-3 font-bold">نقاط القصور (بكل صراحة)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            <!-- Backend -->
+            <tr>
+              <td class="p-3 font-bold text-slate-900 align-top" rowspan="3">الـ <span class="font-latin bidi-isolate">Back-end</span> وقاعدة البيانات</td>
+              <td class="p-3 font-bold text-emerald-700"><span class="font-latin bidi-isolate">Laravel PHP + MySQL</span> ⭐ (المعتمد)</td>
+              <td class="p-3 text-slate-700"><bdi dir="ltr" class="bidi-isolate font-latin font-semibold">$5 – $15/mo</bdi> (استضافة / <span class="font-latin bidi-isolate">VPS</span>)</td>
+              <td class="p-3 text-slate-700">ملكية واستقلالية 100% للكود والبيانات، أمان عالٍ للدفع والصلاحيات، وممتاز لعلاقات الطلاب والكورسات والكتب والتوسع مستقبلاً.</td>
+              <td class="p-3 text-slate-600">يحتاج استضافة/سيرفر خاص يدعم <span class="font-latin bidi-isolate">PHP &amp; MySQL</span> وصيانة دورية بسيطة.</td>
+            </tr>
+            <tr class="bg-slate-50/60">
+              <td class="p-3 font-semibold text-slate-800"><span class="font-latin bidi-isolate">Supabase (BaaS / PostgreSQL)</span></td>
+              <td class="p-3 text-slate-700">مجاني بالبداية ثم <bdi dir="ltr" class="bidi-isolate font-latin">$25/mo</bdi></td>
+              <td class="p-3 text-slate-700">سريع جداً للنماذج الأولية (<span class="font-latin bidi-isolate">MVP</span>) بدون إعداد سيرفر.</td>
+              <td class="p-3 text-slate-600">مرتبط باشتراك وحدود منصة خارجية، وتقف الباقة المجانية عند قلة النشاط.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-800"><span class="font-latin bidi-isolate">Firebase (Firestore)</span></td>
+              <td class="p-3 text-slate-700">مجاني بحدود ثم حسب الاستخدام</td>
+              <td class="p-3 text-slate-700">سريع للمصادقة وإشعارات الموبايل البسيطة.</td>
+              <td class="p-3 text-slate-600">قاعدة بيانات <span class="font-latin bidi-isolate">NoSQL</span> تجعل تقارير المبيعات والاشتراكات والخصومات أعقد.</td>
+            </tr>
+
+            <!-- Video Hosting -->
+            <tr class="bg-slate-50/60">
+              <td class="p-3 font-bold text-slate-900 align-top" rowspan="2">رفع وبث فيديوهات الكورسات</td>
+              <td class="p-3 font-bold text-emerald-700"><span class="font-latin bidi-isolate">Bunny Stream (HLS)</span> ⭐</td>
+              <td class="p-3 text-slate-700">من <bdi dir="ltr" class="bidi-isolate font-latin font-semibold">$1 – $10/mo</bdi> تقريباً</td>
+              <td class="p-3 text-slate-700">رخيص جداً، سريع في مصر والخليج، ويحمي الفيديو من التحميل المباشر.</td>
+              <td class="p-3 text-slate-600">يحتاج بطاقة بنكية للشحن المسبق (استهلاك بسيط جداً بالبداية).</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-800">رفع الفيديو مباشرة على نفس السيرفر</td>
+              <td class="p-3 text-slate-700">ضمن تكلفة السيرفر</td>
+              <td class="p-3 text-slate-700">بدون خدمة فيديو منفصلة بالبداية.</td>
+              <td class="p-3 text-slate-600">يبطئ الموقع عند تعدد المشاهدين، وسهل تحميل الفيديو ومشاركته.</td>
+            </tr>
+
+            <!-- Books & PDF Storage -->
+            <tr class="bg-slate-50/60">
+              <td class="p-3 font-bold text-slate-900 align-top" rowspan="2">تخزين الكتب وملفات <span class="font-latin bidi-isolate">PDF</span></td>
+              <td class="p-3 font-bold text-emerald-700"><span class="font-latin bidi-isolate">Cloudflare R2</span> ⭐</td>
+              <td class="p-3 text-slate-700"><bdi dir="ltr" class="bidi-isolate font-latin font-semibold">10GB</bdi> مجاني بدون رسوم تحميل</td>
+              <td class="p-3 text-slate-700">آمن جداً للكتب المدفوعة بروابط مؤقتة (<span class="font-latin bidi-isolate">Signed URLs</span>) وبدون رسوم باندويث.</td>
+              <td class="p-3 text-slate-600">يتطلب بطاقة بنكية للتفعيل حتى داخل الحصة المجانية.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-800">مواقع الرفع العامة المجانية</td>
+              <td class="p-3 text-slate-700"><bdi dir="ltr" class="bidi-isolate font-latin font-semibold">$0</bdi></td>
+              <td class="p-3 text-slate-700">لا تطلب إعداداً تقنياً.</td>
+              <td class="p-3 text-rose-700 font-semibold">غير آمنة إطلاقاً للكتب المدفوعة، خطر الحذف التلقائي وتسريب الملكية الفكرية.</td>
+            </tr>
+
+            <!-- Payment -->
+            <tr class="bg-slate-50/60">
+              <td class="p-3 font-bold text-slate-900 align-top" rowspan="3">بوابة الدفع الإلكتروني</td>
+              <td class="p-3 font-bold text-emerald-700"><span class="font-latin bidi-isolate">Paymob</span> (مصر) ⭐</td>
+              <td class="p-3 text-slate-700">عمولة لكل عملية بيع</td>
+              <td class="p-3 text-slate-700">يدعم البطاقات والمحافظ الإلكترونية وفوري ومناسب جداً للسوق المصري.</td>
+              <td class="p-3 text-slate-600">تفعيل الحساب يتطلب أوراق رسمية/سجل تجاري ومراجعة تستغرق عدة أيام.</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-800"><span class="font-latin bidi-isolate">Stripe / Paddle</span> (دولي)</td>
+              <td class="p-3 text-slate-700">عمولة لكل عملية بيع</td>
+              <td class="p-3 text-slate-700">ممتاز للبيع بالدولار للعملاء خارج مصر و<span class="font-latin bidi-isolate">Apple Pay</span>.</td>
+              <td class="p-3 text-slate-600"><span class="font-latin bidi-isolate">Stripe</span> يحتاج كياناً خارج مصر؛ بينما <span class="font-latin bidi-isolate">Paddle</span> يأخذ عمولة أعلى قليلاً.</td>
+            </tr>
+            <tr class="bg-slate-50/60">
+              <td class="p-3 font-semibold text-slate-800">تحويل يدوي (إنستاباي / فودافون كاش)</td>
+              <td class="p-3 text-slate-700">0% عمولة بوابة</td>
+              <td class="p-3 text-slate-700">بدء فوري بدون موافقات بنكية أو أوراق بوابة دفع.</td>
+              <td class="p-3 text-slate-600">تفعيل يدوي من الأدمن بعد مراجعة إيصال التحويل، وليس فورياً تلقائياً.</td>
+            </tr>
+
+            <!-- WhatsApp -->
+            <tr>
+              <td class="p-3 font-bold text-slate-900 align-top">تأكيدات الواتساب وحجز الجلسات</td>
+              <td class="p-3 font-bold text-emerald-700">واتساب مباشر (<span class="font-latin bidi-isolate">wa.me</span>) ⭐</td>
+              <td class="p-3 text-slate-700">مجاني 100%</td>
+              <td class="p-3 text-slate-700">تحويل بضغطة زر برسالة جاهزة دون أي اشتراك شهري أو موافقات ميتا.</td>
+              <td class="p-3 text-slate-600">لا يرسل رسائل تلقائية من السيرفر بالخلفية (مقابل تكلفة <span class="font-latin bidi-isolate">API</span> المدفوع).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. 3-Tier Pricing + Mandatory Discount Rule -->
+    <section class="relative z-10 space-y-5">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-orange-600 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">خامساً: باقات التنفيذ والأسعار (تبدأ من <bdi dir="ltr" class="bidi-isolate font-latin font-black">$300</bdi> — أتعاب البرمجة فقط)</h2>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+        تبدأ تكلفة تنفيذ الـ <span class="font-latin bidi-isolate font-bold">Back-end (Laravel PHP)</span> والمنصة من <strong><bdi dir="ltr" class="bidi-isolate font-latin font-bold">$300</bdi></strong>، وتزيد التكلفة النهائية تدريجياً <strong>حسب التفاصيل المطلوبة ونوع الخدمات والتكاملات الإضافية</strong> (بوابات الدفع، خدمة بث وحماية الكورسات، نظام حجز الجلسات الآلي، وتقارير المبيعات). جميع الأرقام أدناه هي <strong>أتعاب البرمجة والتنفيذ فقط</strong> وخارج تكلفة السيرفر والدومين وبوابات الدفع وخدمات الـ <span class="font-latin bidi-isolate">Streaming</span>.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+        <!-- Tier 1: Economic -->
+        <div class="border border-slate-200 rounded-2xl p-5 bg-white flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+              🟢 الباقة الاقتصادية (بداية الباك إند)
+            </div>
+            <div>
+              <div class="text-xs text-slate-400 line-through font-bold font-latin"><bdi dir="ltr" class="bidi-isolate font-latin">$400</bdi></div>
+              <div class="flex items-baseline flex-wrap gap-2">
+                <span class="text-[11px] font-bold text-slate-500">تبدأ من</span>
+                <span class="text-3xl font-black text-slate-900 font-latin"><bdi dir="ltr" class="bidi-isolate font-latin">$300</bdi></span>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">وفّر <bdi dir="ltr" class="bidi-isolate font-latin">$100</bdi></span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">أتعاب التنفيذ فقط — المدة: 3 إلى 4 أسابيع</div>
+            </div>
+            <ul class="text-xs text-slate-700 space-y-2 pr-4 list-disc leading-relaxed">
+              <li>تحويل كامل الـ <span class="font-latin bidi-isolate">Front-end</span> التفاعلي لموقع إنتاجي سريع ومتجاوب.</li>
+              <li>تطوير <span class="font-latin bidi-isolate font-bold">Back-end</span> مبسط بـ <span class="font-latin bidi-isolate font-bold">Laravel PHP + MySQL</span> (على استضافة/سيرفر العميلة).</li>
+              <li>حسابات الطلاب + رفع الكورس الأول والكتب مع فتح المحتوى بعد التفعيل.</li>
+              <li>لوحة إدارة مبسطة لتعديل الكورسات والكتب وتفعيل الطلبات يدوياً.</li>
+              <li>استلام الطلبات عبر تحويل/إنستاباي وحجز الجلسات بواتساب مباشر (<span class="font-latin bidi-isolate">wa.me</span>).</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/201094942450?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85.%20%D8%B3%D9%84%D9%85%D9%89%20%D8%A5%D9%85%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9%20(%D8%AA%D8%A8%D8%AF%D8%A3%20%D9%85%D9%86%20%24300%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AE%D8%B5%D9%85)%20%D9%84%D9%85%D9%86%D8%B5%D8%A9%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%A5%D9%86%D8%AA%D8%B5%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%88%D9%8A."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="w-full text-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
+            اختر الباقة الاقتصادية (من <bdi dir="ltr" class="bidi-isolate font-latin">$300</bdi>)
+          </a>
+        </div>
+
+        <!-- Tier 2: Recommended Balanced Pro -->
+        <div class="border-2 border-blue-600 rounded-2xl p-5 bg-blue-50/35 flex flex-col justify-between space-y-4 relative shadow-md">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-700 bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full">
+              🔵 الباقة الاحترافية المتكاملة ⭐ (الموصى بها)
+            </div>
+            <div>
+              <div class="text-xs text-slate-400 line-through font-bold font-latin"><bdi dir="ltr" class="bidi-isolate font-latin">$600</bdi></div>
+              <div class="flex items-baseline flex-wrap gap-2">
+                <span class="text-[11px] font-bold text-slate-600">تبدأ من</span>
+                <span class="text-3xl font-black text-blue-900 font-latin"><bdi dir="ltr" class="bidi-isolate font-latin">$450</bdi></span>
+                <span class="text-[11px] font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-md">وفّر <bdi dir="ltr" class="bidi-isolate font-latin">$150</bdi></span>
+              </div>
+              <div class="text-[11px] text-slate-600 mt-1">حسب بوابة الدفع ونوع الخدمات — 5 إلى 7 أسابيع</div>
+            </div>
+            <ul class="text-xs text-slate-800 space-y-2 pr-4 list-disc leading-relaxed">
+              <li><strong><span class="font-latin bidi-isolate">Front-end</span> كامل</strong> بنفس التفاعلات المبتكرة + <span class="font-latin bidi-isolate">SEO</span> وسرعة عالية.</li>
+              <li><strong><span class="font-latin bidi-isolate">Laravel PHP + MySQL</span> ولوحة إدارة شاملة:</strong> كورسات، دروس، كتب (رقمية/ورقية)، طلاب، آراء، أسئلة شائعة، ورسائل.</li>
+              <li><strong>ربط بوابة دفع إلكتروني واحدة</strong> (<span class="font-latin bidi-isolate">Paymob</span> أو <span class="font-latin bidi-isolate">Stripe</span>) مع <strong>تفعيل تلقائي فوري</strong> + أكواد خصم + إيصالات.</li>
+              <li><strong>رفع وتأمين الكورسات والكتب على السيرفر:</strong> <span class="font-latin bidi-isolate">Cloudflare R2</span> بروابط مؤقتة + بث <span class="font-latin bidi-isolate">HLS</span> محمي ضد التحميل العشوائي.</li>
+              <li>متابعة نسبة إتمام الكورس لكل طالب + إشعارات بريدية تلقائية.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/201094942450?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85.%20%D8%B3%D9%84%D9%85%D9%89%20%D8%A5%D9%85%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A9%20(%D8%AA%D8%A8%D8%AF%D8%A3%20%D9%85%D9%86%20%24450%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AE%D8%B5%D9%85)%20%D9%84%D9%85%D9%86%D8%B5%D8%A9%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%A5%D9%86%D8%AA%D8%B5%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%88%D9%8A."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="w-full text-center bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow transition">
+            اختر الباقة الموصى بها (من <bdi dir="ltr" class="bidi-isolate font-latin">$450</bdi>)
+          </a>
+        </div>
+
+        <!-- Tier 3: Enterprise Automated Academy -->
+        <div class="border border-slate-200 rounded-2xl p-5 bg-white flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-1 rounded-full">
+              🟣 باقة الأكاديمية المتوسعة (مؤتمتة)
+            </div>
+            <div>
+              <div class="text-xs text-slate-400 line-through font-bold font-latin"><bdi dir="ltr" class="bidi-isolate font-latin">$900</bdi></div>
+              <div class="flex items-baseline flex-wrap gap-2">
+                <span class="text-[11px] font-bold text-slate-500">تبدأ من</span>
+                <span class="text-3xl font-black text-slate-900 font-latin"><bdi dir="ltr" class="bidi-isolate font-latin">$700+</bdi></span>
+                <span class="text-[11px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md">وفّر <bdi dir="ltr" class="bidi-isolate font-latin">$200</bdi></span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">حسب التكاملات والمميزات الإضافية — 8 إلى 10 أسابيع</div>
+            </div>
+            <ul class="text-xs text-slate-700 space-y-2 pr-4 list-disc leading-relaxed">
+              <li><strong>كل ما في الباقة الاحترافية</strong> مع معمارية <span class="font-latin bidi-isolate font-bold">Laravel PHP</span> متوسعة (<span class="font-latin bidi-isolate">Queues / Caching / API</span>) مهيأة للتطبيق لاحقاً.</li>
+              <li><strong>تقويم وحجز جلسات آلي</strong> مع الدفع المسبق وتذكير تلقائي قبل الجلسة.</li>
+              <li><strong>دعم بوابتي دفع معاً</strong> (محلي لمصر + دولي بالدولار).</li>
+              <li><strong>حماية متقدمة للمحتوى:</strong> علامة مائية ديناميكية ببيانات الطالب داخل الفيديو/الكتب.</li>
+              <li>شهادات إتمام تلقائية للكورسات + تقارير مبيعات وتحليلات شاملة.</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/201094942450?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85.%20%D8%B3%D9%84%D9%85%D9%89%20%D8%A5%D9%85%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%B3%D8%B9%D8%A9%20(%D8%AA%D8%A8%D8%AF%D8%A3%20%D9%85%D9%86%20%24700%20%D8%A8%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AE%D8%B5%D9%85)%20%D9%84%D9%85%D9%86%D8%B5%D8%A9%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%A5%D9%86%D8%AA%D8%B5%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%88%D9%8A."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="w-full text-center bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
+            اختر باقة الأكاديمية (من <bdi dir="ltr" class="bidi-isolate font-latin">$700</bdi>)
+          </a>
+        </div>
+      </div>
+
+      <!-- Mandatory Discount Notice -->
+      <div class="bg-slate-50 border border-slate-200 border-r-4 border-r-orange-500 rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <strong>ملاحظة بشأن الخصم:</strong> يُرجى ملاحظة أن الخصم مطبق بالكامل وحصرياً على أتعاب التنفيذ والبرمجة الهندسية الخاصة بنا، ولا يسري على اشتراكات وتكاليف السيرفرات والخدمات السحابية الخارجية.
+      </div>
+    </section>
+
+    <!-- 7. Roadmap / Milestones -->
+    <section class="relative z-10 space-y-4">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-orange-600 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">سادساً: مراحل التنفيذ وخطة التسليم</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-black text-orange-600">المرحلة 1</div>
+          <div class="font-bold text-slate-900">التحليل وتجهيز البيانات</div>
+          <div class="text-slate-600">تأكيد نوع الكتب، بوابة الدفع، هيكل الدروس، وبناء قاعدة البيانات.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-black text-orange-600">المرحلة 2</div>
+          <div class="font-bold text-slate-900">الـ <span class="font-latin bidi-isolate">Laravel</span> ولوحة الإدارة</div>
+          <div class="text-slate-600">بناء الـ <span class="font-latin bidi-isolate">Back-end</span> وربط الواجهة المعتمدة ببوابة الطالب ولوحة الإدارة.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-black text-orange-600">المرحلة 3</div>
+          <div class="font-bold text-slate-900">الدفع ورفع المحتوى</div>
+          <div class="text-slate-600">ربط بوابة الدفع، رفع فيديوهات الكورسات والكتب على السيرفر وتأمينها.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-black text-orange-600">المرحلة 4</div>
+          <div class="font-bold text-slate-900">الاختبار والإطلاق والتدريب</div>
+          <div class="text-slate-600">اختبار شراء فعلي، الربط بالدومين الرسمي، وتدريب سريع على لوحة الإدارة.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. External Costs Excluded -->
+    <section class="relative z-10 space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-6 bg-orange-600 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">سابعاً: بنود وتكاليف خارج أتعابنا (تتحملها الجهة المالكة مباشرةً)</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+        <div class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white">
+          <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0 mt-1"></i>
+          <span><strong>الدومين (<span class="font-latin bidi-isolate">Domain</span>)</strong> وتجديده السنوي (مثل <span class="font-latin bidi-isolate">coach-entesar.com</span> — باسم العميلة بالكامل).</span>
+        </div>
+        <div class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white">
+          <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0 mt-1"></i>
+          <span><strong>السيرفر والاستضافة السحابية</strong> (استضافة <span class="font-latin bidi-isolate">PHP / MySQL</span> أو <span class="font-latin bidi-isolate">VPS</span> + <span class="font-latin bidi-isolate">Cloudflare R2</span> للملفات عند تجاوز الحصة المجانية).</span>
+        </div>
+        <div class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white">
+          <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0 mt-1"></i>
+          <span><strong>خدمة بث وحماية الفيديو</strong> (<span class="font-latin bidi-isolate">Bunny Stream</span> — عادة تبدأ بمبلغ رمزي شهرياً حسب عدد المشاهدات).</span>
+        </div>
+        <div class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-white">
+          <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0 mt-1"></i>
+          <span><strong>رسوم وعمولات بوابة الدفع الإلكتروني</strong> (التعاقد والتفعيل وعمولة كل عملية بيع)، وأي اشتراك <span class="font-latin bidi-isolate">WhatsApp API</span> رسمي عند الحاجة.</span>
+        </div>
+      </div>
+      <div class="text-xs text-slate-500 pr-1">
+        * يتم ربط كل الحسابات السحابية والدومين وبوابة الدفع باسم وبريد وبطاقة مالكة المشروع مباشرة لضمان ملكيتها الكاملة بنسبة 100% للمنصة وبياناتها.
+      </div>
+    </section>
+
+    <!-- 9. Footer / Final CTA -->
+    <footer class="relative z-10 border-t-2 border-slate-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-center sm:text-right">
+        <div class="p-0.5 bg-[#161922] rounded-xl border border-slate-700 shrink-0 hidden sm:block">
+          <img src="assets/logo.jpg" alt="LogicCraft" class="w-11 h-11 rounded-lg object-contain">
+        </div>
+        <div class="space-y-0.5">
+          <div class="text-sm font-black text-slate-900">م. سلمى إمام — <span class="font-latin bidi-isolate text-orange-600">LogicCraft Software Studio</span></div>
+          <div class="text-xs text-slate-600">
+            واتساب مباشر: <bdi dir="ltr" class="bidi-isolate font-latin font-bold">+20 109 494 2450</bdi>
+            <span class="mx-2 text-slate-300">|</span>
+            <a href="https://salmashahatemam.github.io/Entisar_Alsawy/" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-orange-600 underline decoration-slate-300">معاينة الموقع</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/201094942450?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85.%20%D8%B3%D9%84%D9%85%D9%89%20%D8%A5%D9%85%D8%A7%D9%85%D8%8C%20%D9%85%D9%88%D8%A7%D9%81%D9%82%D9%8A%D9%86%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A1%20%D9%81%D9%8A%20%D8%AA%D9%86%D9%81%D9%8A%D8%B0%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%83%D9%88%D8%AA%D8%B4%20%D8%A5%D9%86%D8%AA%D8%B5%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B5%D8%A7%D9%88%D9%8A%20%D9%88%D9%86%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AA%D8%AD%D8%AF%D9%8A%D8%AF%20%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9."
+         target="_blank"
+         rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition no-print">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span>تأكيد الباقة وبدء التنفيذ</span>
+      </a>
+    </footer>
+
   </main>
 
-  <footer>
-    © 2026 العرض الفني لمنصة كوتش إنتصار الصاوي · Coach Entesar Elsawy
-  </footer>
+  <script>
+    lucide.createIcons();
+
+    // Anti-Copy & Inspection Protection
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('copy', e => e.preventDefault());
+    document.addEventListener('cut', e => e.preventDefault());
+    document.addEventListener('dragstart', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      const k = e.key.toLowerCase();
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+        (e.ctrlKey && (k === 'c' || k === 'a' || k === 'u' || k === 's' || k === 'p'))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
 </body>
 </html>
