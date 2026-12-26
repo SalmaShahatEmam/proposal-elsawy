@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العرض الفني والتنفيذي | منصة كوتش إنتصار الصاوي</title>
+  <meta name="description" content="عرض فني وتنفيذي شامل لتطوير منصة كوتش إنتصار الصاوي: الفرونت إند التفاعلي، الكتب والكورسات، الاشتراكات، بوابة الدفع، بث الفيديو المحمي، السيرفر والدومين." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbe9d2;
+      --bg-alt: #f5dfbe;
+      --dot: rgba(123, 104, 8, 0.16);
+      --surface: #ffffff;
+      --ink: #1d1a14;
+      --muted: #52483b;
+      --olive: #7b6808;
+      --coral: #ff4848;
+      --sun: #f5c84c;
+      --sage: #1f7a53;
+      --border: rgba(123, 104, 8, 0.24);
+      --shadow: 0 18px 44px rgba(29, 26, 20, 0.1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 14px; z-index: 50;
+      display: flex; justify-content: center; padding: 0 16px;
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: #1d1a14; color: #fbe9d2;
+      border-radius: 18px; padding: 10px 18px;
+      box-shadow: 0 14px 36px rgba(29,26,20,0.22);
+      width: min(100%, 1080px);
+    }
+    .brand { font-weight: 800; font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
+    .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sage); display: inline-block; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 800;
+      border: 1.5px solid transparent; cursor: pointer; font-family: inherit;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-outline { background: transparent; color: #fbe9d2; border-color: rgba(251,233,210,0.35); }
+    .btn-olive { background: var(--olive); color: #fff; }
+    .btn-white { background: #fff; color: var(--ink); border-color: var(--olive); }
+
+    /* Hero */
+    .hero { padding: 64px 0 42px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: 12.5px; font-weight: 800;
+      color: var(--olive); background: rgba(123,104,8,0.12);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+      line-height: 1.12; margin: 0 0 14px;
+    }
+    .hero p { max-width: 720px; margin: 0 auto 24px; color: var(--muted); font-size: 16.5px; }
+    .meta-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .meta-pill {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+
+    /* Sections */
+    .section { padding: 34px 0; }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+    .section-sub { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+
+    /* Feature Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .feat {
+      background: #fffaf2; border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 20px;
+    }
+    .feat-icon { font-size: 26px; margin-bottom: 8px; display: block; }
+    .feat h3 { margin: 0 0 6px; font-size: 16.5px; }
+    .feat p { margin: 0; font-size: 13.8px; color: var(--muted); }
+    .tag {
+      display: inline-block; margin-top: 10px; font-size: 11.5px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+      background: rgba(31,122,83,0.12); color: var(--sage);
+    }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 12px; }
+    .step {
+      display: grid; grid-template-columns: 54px 1fr auto; gap: 16px; align-items: center;
+      background: #fffaf2; border: 1.5px solid var(--border); border-radius: 20px; padding: 16px 20px;
+    }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--olive); color: #fff; font-weight: 900; font-size: 17px;
+      display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace;
+    }
+    .step h4 { margin: 0 0 2px; font-size: 16px; }
+    .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .step-dur {
+      font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 700;
+      background: var(--bg); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 13px 14px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-alt); font-weight: 800; }
+    td strong { color: var(--olive); }
+    .mono { font-family: 'IBM Plex Mono', monospace; direction: ltr; display: inline-block; }
+
+    /* Options compare */
+    .opt-card {
+      border: 2.5px solid var(--border); border-radius: 24px; padding: 24px; background: #fff;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .opt-card.recommended { border-color: var(--sage); background: #f6fbf8; }
+    .opt-badge {
+      align-self: flex-start; font-size: 11.5px; font-weight: 800;
+      background: var(--sage); color: #fff; padding: 3px 12px; border-radius: 999px;
+    }
+    .opt-card h3 { margin: 0; font-size: 19px; }
+    .opt-card ul { margin: 6px 0 0; padding: 0 18px 0 0; font-size: 13.8px; color: var(--muted); display: grid; gap: 6px; }
+
+    /* CTA Footer */
+    .cta-box {
+      background: #1d1a14; color: #fbe9d2;
+      border: 3px dashed var(--olive); border-radius: 30px; padding: 36px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .cta-box h2 { font-family: 'Amiri', Georgia, serif; font-size: 2rem; margin: 0 0 6px; }
+    .cta-box p { margin: 0; opacity: 0.88; font-size: 14.5px; }
+
+    footer { text-align: center; padding: 28px 0 46px; font-size: 13px; color: var(--muted); font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 44px 1fr; }
+      .step-dur { grid-column: 1 / -1; justify-self: start; }
+      .card { padding: 22px; }
+    }
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>العرض الفني · منصة كوتش إنتصار الصاوي</span>
+      </div>
+      <div class="top-actions">
+        <a href="https://salmashahatemam.github.io/Entisar_Alsawy/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">معاينة الفرونت إند المباشر</a>
+        <button type="button" class="btn btn-white" onclick="window.print()">🖨️ طباعة / PDF</button>
+        <a href="https://wa.me/201200499185?text=%D8%AA%D9%85%20%D8%A7%D9%84%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%81%D9%86%D9%8A%20%D9%88%D9%86%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0" target="_blank" rel="noopener noreferrer" class="btn btn-coral">اعتماد البدء</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">تمت الموافقة المبدئية · خطة التنفيذ الكاملة</span>
+      <h1>تطوير منصة<br />كوتش إنتصار الصاوي المتكاملة</h1>
+      <p>
+        خطة شاملة لتحويل <strong>الفرونت إند التفاعلي المعتمد</strong> إلى منصة حقيقية متكاملة لبيع
+        <strong>كتب التنمية الذاتية والكورسات المسجلة</strong>، مع نظام <strong>اشتراكات وبوابة دفع إلكتروني</strong>،
+        ورفع وبث الفيديوهات بتقنية <strong>Streaming محمية</strong>، واستضافة احترافية وربط الدومين الرسمي.
+      </p>
+      <div class="meta-pills">
+        <span class="meta-pill">الجهة: كوتش إنتصار الصاوي</span>
+        <span class="meta-pill">التصميم: معتمد ومرتبط بالنسخة المباشرة</span>
+        <span class="meta-pill">التاريخ: ديسمبر 2026</span>
+      </div>
+    </section>
+
+    <!-- Scope of Work -->
+    <section class="section">
+      <div class="card">
+        <h2 class="section-title">نطاق العمل والمميزات المشمولة</h2>
+        <p class="section-sub">كل ما سيتم بناؤه وتفعيله لتعمل المنصة بشكل احترافي، آمن، وسهل الإدارة من أول يوم.</p>
+
+        <div class="grid-3">
+          <div class="feat">
+            <span class="feat-icon">🎨</span>
+            <h3>1. دمج الفرونت إند الجديد</h3>
+            <p>ربط التصميم التفاعلي المعتمد بالكامل (RTL، الثيمات الـ 4 ومنها رأس السنة، الكتاب والكوب واللمبة بالأصوات، لوحة البيكسل، لعبة البازل) بقاعدة بيانات حية.</p>
+            <span class="tag">معتمد وجاهز</span>
+          </div>
+
+          <div class="feat">
+            <span class="feat-icon">📚</span>
+            <h3>2. مكتبة كتب التنمية الذاتية</h3>
+            <p>رفع وإدارة الكتب (ورقية أو رقمية PDF) مع صفحات تفاصيل، معاينة، طلب نسخة ورقية أو تحميل رقمي محمي بعد الشراء مباشرة.</p>
+            <span class="tag">إدارة سهلة</span>
+          </div>
+
+          <div class="feat">
+            <span class="feat-icon">🎓</span>
+            <h3>3. الكورسات والاشتراكات</h3>
+            <p>رفع كورسات التنمية الذاتية مقسمة لوحدات ودروس مع مرفقات PDF، حساب طالب خاص («مكتبتي»)، تتبع التقدم، وباقات اشتراك أو شراء مدى الحياة.</p>
+            <span class="tag">وصول تلقائي</span>
+          </div>
+
+          <div class="feat">
+            <span class="feat-icon">💳</span>
+            <h3>4. بوابة الدفع الإلكتروني</h3>
+            <p>سلة مشتريات وربط بوابة دفع موثوقة (<strong>Paymob / Stripe / Fawry / Visa &amp; Mastercard</strong>) مع تأكيد فوري وتفعيل تلقائي للكتاب أو الكورس فور الدفع.</p>
+            <span class="tag">دفع آمن SSL</span>
+          </div>
+
+          <div class="feat">
+            <span class="feat-icon">🎬</span>
+            <h3>5. رفع وبث الفيديو (Stream)</h3>
+            <p>رفع الفيديوهات بسهولة وبثها بجودة متكيفة (<strong>HLS Adaptive Streaming</strong>) عبر <strong>Bunny Stream</strong> أو <strong>Cloudflare Stream</strong> مع حماية ضد التحميل غير المصرح به.</p>
+            <span class="tag">حماية ضد النسخ</span>
+          </div>
+
+          <div class="feat">
+            <span class="feat-icon">🌐</span>
+            <h3>6. السيرفر والدومين والحماية</h3>
+            <p>إعداد السيرفر السحابي، ربط الدومين الرسمي (<code>coach-entesar.com</code> أو دومين جديد)، شهادة SSL، Cloudflare CDN، ونسخ احتياطي دوري تلقائي.</p>
+            <span class="tag">استقرار عالٍ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Architecture Options -->
+    <section class="section">
+      <div class="card">
+        <h2 class="section-title">خيارا التنفيذ المقترحان</h2>
+        <p class="section-sub">نوصي بالخيار الأول لأنه أسرع، أسهل في الإدارة اليومية، ويوفر مرونة كاملة مع تكلفة تشغيل أقل.</p>
+
+        <div class="grid-2">
+          <div class="opt-card recommended">
+            <span class="opt-badge">✓ الخيار الموصى به</span>
+            <h3>منصة مخصصة متكاملة (Custom Full-Stack)</h3>
+            <ul>
+              <li>ربط الفرونت إند التفاعلي المعتمد مباشرة بسرعة وأداء عالٍ.</li>
+              <li>لوحة تحكم عربية بسيطة مخصصة لإضافة الكتب والكورسات والفيديوهات والطلبات.</li>
+              <li>بث فيديو محمي عبر <strong>Bunny Stream</strong> مع علامة مائية (Watermark) باسم/بريد الطالب.</li>
+              <li>بوابة دفع إلكتروني (<strong>Paymob / Stripe</strong>) + تفعيل تلقائي للاشتراكات.</li>
+              <li>استضافة سحابية مستقرة وسهلة التوسّع مع زيادة عدد الطلاب.</li>
+            </ul>
+          </div>
+
+          <div class="opt-card">
+            <h3>تطوير على المنصة الحالية (WordPress + LMS)</h3>
+            <ul>
+              <li>الاعتماد على WordPress + Tutor LMS + WooCommerce الحالية.</li>
+              <li>تركيب طبقة الفرونت إند التفاعلي فوق الصفحات الرئيسية.</li>
+              <li>ربط Bunny Stream داخل دروس Tutor LMS لحماية الفيديوهات.</li>
+              <li>مناسبة لو تفضّل الإدارة داخل بيئة WordPress المعتادة، لكنها أثقل نسبياً في التخصيص والأداء.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section">
+      <div class="card">
+        <h2 class="section-title">الجدول الزمني للتنفيذ</h2>
+        <p class="section-sub">مقسم إلى 4 مراحل واضحة مع مراجعة سريعة في نهاية كل مرحلة قبل الانتقال للتي تليها.</p>
+
+        <div class="timeline">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h4>تجهيز السيرفر والدومين ودمج الفرونت إند</h4>
+              <p>إعداد الاستضافة السحابية، SSL، قاعدة البيانات، ربط الدومين، ورفع الواجهة التفاعلية المعتمدة.</p>
+            </div>
+            <span class="step-dur">الأسبوع 1</span>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h4>الكتب، الكورسات، حسابات الطلاب، ولوحة التحكم</h4>
+              <p>بناء صفحات الكتب والكورسات، سلة المشتريات، حساب الطالب («مكتبتي»)، ولوحة إدارة المحتوى والمبيعات.</p>
+            </div>
+            <span class="step-dur">الأسبوع 2</span>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h4>ربط بوابة الدفع وبث الفيديو المحمي (Stream)</h4>
+              <p>تفعيل الدفع الإلكتروني والويب هوكس (Webhooks)، وربط رفع وبث الفيديو عبر Bunny/Cloudflare Stream.</p>
+            </div>
+            <span class="step-dur">الأسبوع 3</span>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <div>
+              <h4>الاختبار الشامل، الإطلاق، والتسليم</h4>
+              <p>اختبار عمليات الشراء والاشتراكات والفيديوهات على الموبايل والديسكتوب، الإطلاق الرسمي، ودليل/فيديو استخدام مبسط.</p>
+            </div>
+            <span class="step-dur">الأسبوع 4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operational Costs Breakdown -->
+    <section class="section">
+      <div class="card">
+        <h2 class="section-title">تقدير التكاليف التشغيلية (الخارجية)</h2>
+        <p class="section-sub">تُدفع هذه البنود مباشرة لمزودي الخدمة العالميين لضمان ملكية العميلة الكاملة لكل حسابات الدومين والسيرفر والفيديو.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>البند</th>
+                <th>المزود المقترح</th>
+                <th>طريقة المحاسبة</th>
+                <th>التكلفة التقريبية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>الدومين الرسمي</strong></td>
+                <td>Namecheap / Cloudflare (أو تجديد الدومين الحالي)</td>
+                <td>سنوياً</td>
+                <td><span class="mono">~$12 – $15 / yr</span></td>
+              </tr>
+              <tr>
+                <td><strong>السيرفر والاستضافة</strong></td>
+                <td>Hostinger VPS / DigitalOcean / Render</td>
+                <td>شهرياً</td>
+                <td><span class="mono">~$6 – $20 / mo</span></td>
+              </tr>
+              <tr>
+                <td><strong>بث الفيديو المحمي (Stream)</strong></td>
+                <td>Bunny Stream (أوفر خيار عملي) أو Cloudflare Stream</td>
+                <td>حسب الاستخدام</td>
+                <td><span class="mono">~$1 – $10 / mo</span></td>
+              </tr>
+              <tr>
+                <td><strong>بوابة الدفع الإلكتروني</strong></td>
+                <td>Paymob (مصر) أو Stripe (دولي)</td>
+                <td>عمولة لكل عملية</td>
+                <td>نسبة من المبيعات فقط (حسب البوابة)</td>
+              </tr>
+              <tr>
+                <td><strong>الحماية والـ SSL</strong></td>
+                <td>Cloudflare Free SSL &amp; CDN</td>
+                <td>مجاناً</td>
+                <td><span class="mono">$0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deliverables & Approval -->
+    <section class="section">
+      <div class="cta-box">
+        <div>
+          <h2>جاهزون للانطلاق 🚀</h2>
+          <p>يشمل التسليم: الكود المصدري كاملاً، ربط الدومين والسيرفر، تفعيل الدفع والبث، وفترة دعم فني بعد الإطلاق.</p>
+        </div>
+        <div class="top-actions no-print">
+          <a href="https://salmashahatemam.github.io/Entisar_Alsawy/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">مشاهدة التصميم المباشر</a>
+          <a href="https://wa.me/201200499185?text=%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%81%D9%86%D9%8A%20%D9%88%D9%86%D8%A8%D8%AF%D8%A3%20%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89" target="_blank" rel="noopener noreferrer" class="btn btn-coral">تأكيد البدء عبر واتساب</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 العرض الفني لمنصة كوتش إنتصار الصاوي · Coach Entesar Elsawy
+  </footer>
+</body>
+</html>
